@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Choose Your Energy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="glow-bg"></div>
+
+<div class="card">
+  <h1>Choose Your Energy</h1>
+  <p class="subtitle">
+    Valentine isn’t a status.<br>
+    It’s a state of mind.
+  </p>
+
+  <!-- POWER -->
+  <div class="choice power" onclick="goPowerMode()">
+    <h2>🖤 SINGLE.</h2>
+    <p>Focus • Cars • Money • Freindship</p>
+  </div>
+
+  <!-- LOVE -->
+  <div class="choice love" onclick="goLoveMode()">
+    <h2>💘 LOVE</h2>
+    <p>Connection • Emotion • Soft energy</p>
+  </div>
+
+  <div class="footer">
+    Whatever you choose — commit fully.
+  </div>
+</div>
+<script src="script.js"></script>
+<script>
+  // User clicks SINGLE / POWER button
+  function goPowerMode() {
+    // mark that navigation was user-initiated
+    sessionStorage.setItem("powerMusic", "yes");
+
+    // redirect to /power
+    window.location.href = "/power";
+  }
+    // User clicks Love
+  function goLoveMode() {
+    // mark that navigation was user-initiated
+    sessionStorage.setItem("LoveMusic", "yes");
+
+    // redirect to /power
+    window.location.href = "/love";
+  }
+
+</script>
+
+</body>
+</html>

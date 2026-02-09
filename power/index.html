@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>POWER MODE 🖤</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+   <link rel="stylesheet" href="side.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="powerMusic" loop>
+        <source src="/single.mp3" type="audio/mpeg">
+    </audio>
+
+
+  <!-- ================= HERO / POWER MODE ================= -->
+  <section class="hero">
+
+    <!-- Background layers -->
+    <div class="bg car"></div>
+    <div class="bg smoke"></div>
+
+    <div class="hud">
+      <h1>POWER MODE</h1>
+      <p class="tagline">Single. Focused. Dangerous.</p>
+
+      <select id="aim">
+        <option>🎯 Select Your Aim</option>
+        <option>💰 Financial Freedom</option>
+        <option>🏎️ Supercar Lifestyle</option>
+        <option>🧠 Mental Dominance</option>
+        <option>⚡ Legacy Building</option>
+      </select>
+
+      <div class="money">
+        ₹<span id="cash">0</span>
+        <small>GOAL</small>
+      </div>
+
+      <button class="roar" onclick="ignite()">🏎️ RUN</button>
+
+      <p class="quote" id="quote">Power is built quietly.</p>
+    </div>
+  </section>
+
+  <!-- ================= 5-STAR SECTION ================= -->
+  <section class="five-star-section">
+
+    <div class="five-overlay"></div>
+
+    <div class="five-content">
+      <h2 class="five-title">⭐ 5-STAR MODE</h2>
+      <p class="five-subtitle">Energy for builders.</p>
+
+      <div class="five-video">
+        <video
+          src="https://cdn.grofers.com/da/cms-assets/cms/product_videos/d89558d2-310a-4f5e-8918-f913be45e9d4.mp4"
+          autoplay
+          muted
+          loop
+          playsinline>
+        </video>
+      </div>
+
+      <button class="five-btn" onclick="igniteFiveStar()">
+        ⚡ EAT 5-STAR
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SHARE SECTION ================= -->
+<section class="share-section">
+  <h2 class="share-title">🔥 SHARE THE POWER</h2>
+
+  <div class="share-grid">
+    <div class="share-card">
+      <img src="/single.jpg" alt="Power Image">
+      <div class="share-actions">
+        <button onclick="shareNative(this)">🔥 Share & Prove Your Attitude</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.addEventListener("load", () => {
+    const music = document.getElementById("powerMusic");
+
+    // Only play if user came from button click
+    if (sessionStorage.getItem("powerMusic") === "yes") {
+      music.volume = 0.6;
+
+      // play safely
+      music.play().catch(() => {
+        console.log("Autoplay blocked until interaction");
+      });
+
+      // remove flag so refresh doesn't retrigger
+      sessionStorage.removeItem("powerMusic");
+    }
+  });
+</script>
+
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

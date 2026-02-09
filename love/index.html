@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Mode 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 40px 25px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 0 40px rgba(255,105,180,0.6);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: "Pacifico", cursive;
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    .love-btn {
+      background: linear-gradient(45deg, #ff4e8d, #ff8fcf);
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255,78,141,0.7);
+      transition: transform 0.2s ease;
+    }
+
+    .love-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Chocolate Section */
+    .choco {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .choco h2 {
+      font-family: "Pacifico", cursive;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .video-box {
+      max-width: 360px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255,255,255,0.6);
+    }
+
+    .video-box video {
+      width: 100%;
+      display: block;
+    }
+
+    .buy-btn {
+      background: #5a1a01;
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 40px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(90,26,1,0.6);
+    }
+
+    .buy-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Music hint */
+    .music-hint {
+      margin-top: 15px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 2.2rem; }
+    }
+
+    .love-note {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.love-note h2 {
+  font-family: "Pacifico", cursive;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.love-note input,
+.love-note textarea {
+  width: 100%;
+  max-width: 360px;
+  margin: 10px auto;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 1rem;
+  display: block;
+}
+
+.love-note textarea {
+  height: 120px;
+  resize: none;
+}
+
+.love-note button {
+  margin-top: 15px;
+  background: linear-gradient(45deg, #ff5fa2, #ff9acb);
+  border: none;
+  padding: 14px 26px;
+  border-radius: 40px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.letter-link {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="loveMusic" loop>
+    <source src="/mingle.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="card">
+      <h1>Love Mode 💕</h1>
+      <p class="subtitle">
+        Soft smiles, warm hearts,  
+        and little moments that mean everything.
+      </p>
+
+      <button class="love-btn" onclick="startLove()">
+        💖 Feel the Love
+      </button>
+
+      <p class="music-hint">🎵 soft romantic music inside</p>
+    </div>
+  </section>
+
+  <!-- CHOCOLATE SECTION -->
+  <section class="choco">
+    <h2>Dairy Milk Silk 🍫</h2>
+    <p>Because love tastes sweeter.</p>
+
+    <div class="video-box">
+      <video
+        src="https://cdn.grofers.com/da/cms-assets/cms/product_videos/c1e5aa2d-c3f0-46f3-ba7f-3b090cd34498.mp4"
+        autoplay
+        muted
+        loop
+        playsinline>
+      </video>
+    </div>
+
+    <a
+      class="buy-btn"
+      href="https://blinkit.com/s/?q=diary%20milk%20silk"
+      target="_blank">
+      💝 Buy for Your Love
+    </a>
+  </section>
+
+  <section class="love-note">
+  <h2>💌 Write a Love Note</h2>
+  <p>Words last longer than chocolates.</p>
+
+  <input id="author" type="text" placeholder="Your name 💕" />
+  <textarea id="message" placeholder="Write your love here..."></textarea>
+
+  <button onclick="createLetter()">💖 Create Love Letter</button>
+
+  <div id="letterLink" class="letter-link"></div>
+</section>
+
+
+  <!-- JS -->
+  <script>
+
+
+    function startLove() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = ["💖","💕","💘","💝","💗"][Math.floor(Math.random()*5)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (16 + Math.random()*20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }, 400);
+    }
+  </script>
+
+<script>
+  const music = document.getElementById("loveMusic");
+
+  // autoplay if user came from main page
+  if (sessionStorage.getItem("loveMusic") === "yes") {
+    music.volume = 0.6;
+    music.play().catch(() => {});
+  }
+
+  function createLetter() {
+    const msg = document.getElementById("message").value.trim();
+    const author = document.getElementById("author").value.trim() || "Someone";
+
+    if (!msg) {
+      alert("Write something sweet 💕");
+      return;
+    }
+
+    const url =
+      `/letter?m=${encodeURIComponent(msg)}&author=${encodeURIComponent(author)}`;
+
+    document.getElementById("letterLink").innerHTML =
+      `💖 Share this link:<br><a href="${url}" target="_blank">${url}</a>`;
+  }
+</script>
+
+</body>
+</html>
